@@ -169,6 +169,9 @@ token=123
 
 ## 参与贡献
 
-- **维护者 / Committer**：`endermite`（GitHub: `endermiteDOTcn`，AtomGit/GitCode: `King_king178`，联系邮箱：`endermite@endermite.cn`）
+- **维护者 / Committer**：
+  - `endermite`（GitHub: `endermiteDOTcn`，AtomGit/GitCode: `King_king178`，联系邮箱：`endermite@endermite.cn`）
+  - `cyh666`（AtomGit/GitCode: `xuejie20041108`）
+  - `gcw_kMd990Oo`（AtomGit/GitCode: `gcw_kMd990Oo`）
 
 欢迎提交 Issue 与 PR。修改实现或公共 API 时，请同步更新单元测试与文档，并运行 `cjpm test`、`cjpm bundle` 及 `node scripts/check_upstream.cjs` 验证兼容性。
