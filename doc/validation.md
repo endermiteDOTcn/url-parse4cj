@@ -1,5 +1,52 @@
 # SDK 兼容性验证
 
+<a id="macos-arm64"></a>
+
+## macOS ARM64 实机回归（2026-12-29）
+
+在 Apple M5、macOS 27.3.1（26C91）上使用官方 Mac aarch64 SDK。每次运行单独解包并检查 SHA-256，隔离源码、HOME、CJPM_HOME、临时文件及构建产物。六版 cjc、cjpm 版本均与表中 SDK 一致，目标为 `aarch64-apple-darwin`。编译器、包管理器和每组的六个示例及消费工程可执行文件均为 Mach-O arm64。
+
+| 仓颉 SDK | 历史路径依赖 | 当前中心仓依赖 | 历史八种子差异 |
+| --- | --- | --- | --- |
+| 1.0.5 | 通过 | 不支持，清单解析失败 | 0 |
+| 1.1.0 | 通过 | 通过 | 0 |
+| 1.1.3 | 通过 | 通过 | 0 |
+| 1.1.5 | 通过 | 通过 | 0 |
+| 1.2.0 | 通过 | 通过 | 0 |
+| 1.2.1 | 通过 | 通过 | 0 |
+
+- **历史基线**用 URL `c2212d8` 和 port `ec05568`。与 11 月 Linux ARM64 归档（`a289b1d`、`83a84e2`）逐文件比对，统一 CRLF/LF 后内容相同。每版 release 对照八个显式种子，URL 输入和 port 生成源码的摘要均与 [Linux 记录](validation-linux-arm64.json) 一致。合计 URL 251,520 次、port 574,560 次比较，零差异。另测默认种子、前导零和 168 次非法种子拒绝，未计入八种子总数。
+- **当前基线**用 URL `143d4ed`、port `799a088`。URL 通过 `cjpm update` 从空缓存解析 `requires_port = "1.0.0"`，另对 port 源码独立回归。五版各运行默认种子，URL 5,240 次、port 11,970 次比较均通过。另用 1.0.5 对 URL `143d4ed` 运行 `cjpm build`，解析 `cjpm.toml` 退出 1，最低要求仍为 1.1.0。
+- 每个通过的组合都覆盖 release 和 debug 构建、两库全部单测（每模式 URL 26/26、port 9/9，无跳过）、两个示例和独立双库消费工程（每模式 8 个断言，含中文和 emoji 编码）。两组基线合计 (6 + 5) × 2 × 35 = **770 次单测执行**。两库无独立 LLT/HLT 目录，无项目级 stdx 依赖。消费工程从本地路径导入 URL。本轮未测 URL 发布包下载、打包、覆盖率、跨 SDK 混用或 HarmonyOS 真机。
+
+### 链接与依赖环境
+
+1.0.5 初测时，内置 `ld64.lld` 无法解析 macOS 27.3 SDK 的 `arm64e.x1`，26.5 SDK 的 `libSystem.tbd` 也报架构不兼容。改用 Apple ld 后遇到指针对齐错误，给 Apple ld 增加 `-no_fixup_chains` 后通过，仍有对齐警告。矩阵统一使用 macOS 27.3 SDK、Apple ld 27200 和该选项。脚本只在新解包的 SDK 中替换链接器软链接，未改系统设置、库实现或原测试。
+
+1.1.0 初次 `cjpm update` 提示 libcrypto 加载警告并在 TLS 握手时中止（SIGABRT）。在进程的 `DYLD_LIBRARY_PATH` 中加入 Homebrew OpenSSL 4.1.1 的 lib 目录后通过。未禁用 TLS 验证。
+
+### 复现
+
+准备 Apple Command Line Tools、Python 3.10+（实测 3.15.3）、Node.js（实测 26.15.0）、Homebrew OpenSSL 4。将 [requires-port4cj](https://github.com/endermiteDOTcn/requires-port4cj) 与本仓库完整克隆到同一父目录，保留上述提交。从本仓库根目录执行以下命令。脚本根据[仓颉官网](https://cangjie-lang.cn/download/1.2.1)公布的[下载地址和 SHA-256](../scripts/macos/sdk.json)获取并校验 SDK，也可用第三个参数传入相应的本地 tar.gz。全量运行会保留各组独立的 SDK 和产物，建议预留约 15 GB 磁盘空间。
+
+```bash
+set -e
+verify="$PWD/scripts/macos/verify.py"
+export OPENSSL_LIB="$(brew --prefix openssl@4)/lib"
+export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+cd "$(mktemp -d)"
+pwd
+for v in 1.0.5 1.1.0 1.1.3 1.1.5 1.2.0 1.2.1
+do
+    python3 "$verify" "$v" historical
+    if [ "$v" != 1.0.5 ]; then
+        python3 "$verify" "$v" registry
+    fi
+done
+```
+
+[逐版摘要](macos-arm64-results.tsv) · [命令和退出码](macos-arm64-commands.tsv)。同一模式各版命令及退出码逐项相同，表中合并展示。种子列的 `null` 代表未设置，`empty_PATH=1` 的负例用绝对路径启动 Node，预期退出 1。每次运行的 `logs/` 保存环境、命令、输出及对照报告，所有检查通过后才写入 `passed`。
+
 <a id="linux-aarch64"></a>
 
 ## Linux AArch64 实机回归（2026-11-20）
@@ -109,4 +156,4 @@ done
 
 同日使用同级路径依赖运行默认 `cjpm bundle`，在中心仓依赖格式检查处退出 1。2026-11-26 发布的制品使用中心仓依赖 `requires_port = "1.0.0"`。默认打包通过，解包后使用 SDK 1.1.0 通过 26 项单测、迁移示例与 5,240 次行为比较，干净项目也通过匿名拉取和运行验证。[制品复现步骤](../README.md#复现中心仓-1510)
 
-上述两轮的 Linux x86_64 结果来自 WSL2。跨 SDK 二进制混用、macOS 和 OpenHarmony/HarmonyOS 仍待验证。
+上述两轮的 Linux x86_64 结果来自 WSL2。跨 SDK 二进制混用和 OpenHarmony/HarmonyOS 仍待验证。

@@ -25,9 +25,9 @@
 
 ### 项目计划
 
-- **已完成**：完成 `url-parse` 1.5.10 与 `querystringify` 2.2.0 行为对齐实现、26 项原生单测、Windows x86_64 / Linux x86_64 / Linux AArch64 六版 SDK 兼容性验证，以及仓颉中心仓 `url_parse4cj` 1.5.10 制品发布；主仓库已统一为中心仓包名 `url_parse4cj` 与依赖 `requires_port = "1.0.0"`。
+- **已完成**：完成 `url-parse` 1.5.10 与 `querystringify` 2.2.0 行为对齐实现、26 项原生单测、Windows x86_64 / Linux x86_64 / Linux AArch64 / macOS ARM64 历史六版 SDK 兼容性验证，以及仓颉中心仓 `url_parse4cj` 1.5.10 制品发布；主仓库已统一为中心仓包名 `url_parse4cj` 与依赖 `requires_port = "1.0.0"`。
 - **当前阶段**：按 Cangjie-TPC 毕业前版本号 `<1.0.0` 规范将本项目孵化版本定为 `0.1.0`（移植行为对齐上游 `url-parse 1.5.10`，中心仓依赖 `requires_port = "1.0.0"`），推进 Cangjie-TPC 社区收录评审。
-- **后续维护**：随新版本仓颉 SDK 持续回归验证；跟踪上游安全通告与社区 issue，按需补充 OpenHarmony/HarmonyOS 真机与 macOS 验证。
+- **后续维护**：随新版本仓颉 SDK 持续回归验证；跟踪上游安全通告与社区 issue，按需补充 OpenHarmony/HarmonyOS 真机验证。
 
 ## 项目架构
 
@@ -159,7 +159,8 @@ token=123
 - **已验证平台与 SDK**：
   - 源码历史六版矩阵（SDK `1.0.5 / 1.1.0 / 1.1.3 / 1.1.5 / 1.2.0 / 1.2.1`）：Windows x86_64、Linux x86_64（WSL2）与 Linux AArch64（Ubuntu 24.04.5 chroot），八种子行为对照均零差异（[x86_64 结果](doc/validation-results.json) · [ARM64 结果](doc/validation-linux-arm64.json)）。
   - 中心仓包名 `url_parse4cj` 与依赖 `requires_port = "1.0.0"`：已在 Windows x86_64 上通过 SDK `1.1.0` 与 `1.2.1` 验证（构建、26/26 单测、迁移示例、上游对照、默认 `cjpm bundle` 及空缓存匿名拉取运行）。
-- **未验证范围**：尚未实测 macOS、OpenHarmony/HarmonyOS 真机及跨 SDK 二进制混用。
+  - [macOS ARM64 实机结果与复现步骤](doc/validation.md#macos-arm64)涵盖历史路径依赖六版和当前中心仓依赖五版（1.1.0 起）。使用 Apple ld 与 `-no_fixup_chains`，未复验 URL 发布包。
+- **未验证范围**：尚未实测 OpenHarmony/HarmonyOS 真机及跨 SDK 二进制混用。
 - **历史 1.5.10 制品复现**：2026-11-26 上传的 `url_parse4cj-1.5.10.cjp`（SHA-256：`9fc4f02037e591357712f27f2731add840d6189d26669026e225cdff31f6ebbc`）基于提交 `8b142b3` 应用 [release/url_parse4cj-1.5.10.patch](release/url_parse4cj-1.5.10.patch) 打包，相关补丁保留供溯源。
 - **上游维护说明**：上游 `unshiftio/url-parse` 1.5.10 最后提交时间为 2023-01（其 README 亦提及浏览器/Node 环境可优先使用原生 WHATWG URL API）。本库定位为 JS/TS 存量 `url-parse` 代码向仓颉迁移的兼容移植库，锁定版本目前无已知公开安全漏洞，后续由本仓库维护者独立跟进仓颉侧维护。
 

@@ -1,0 +1,122 @@
+mode	step	cwd	argv	UPSTREAM_SEED_JSON	empty_PATH	exit
+historical	1	.	xcrun ld -version_details	null	0	0
+historical	2	.	uname -m	null	0	0
+historical	3	.	sw_vers -productVersion	null	0	0
+historical	4	.	sw_vers -buildVersion	null	0	0
+historical	5	.	node -v	null	0	0
+historical	6	.	cjc -v	null	0	0
+historical	7	.	cjpm -v	null	0	0
+historical	8	.	file cangjie/bin/cjc	null	0	0
+historical	9	.	file cangjie/tools/bin/cjpm	null	0	0
+historical	10	requires-port4cj	cjpm clean	null	0	0
+historical	11	requires-port4cj/examples/basic	cjpm clean	null	0	0
+historical	12	url-parse4cj	cjpm clean	null	0	0
+historical	13	url-parse4cj/examples/migration	cjpm clean	null	0	0
+historical	14	url-parse4cj/tests/compatibility	cjpm clean	null	0	0
+historical	15	requires-port4cj	cjpm build	null	0	0
+historical	16	requires-port4cj	cjpm test --no-color --no-progress	null	0	0
+historical	17	requires-port4cj/examples/basic	cjpm run	null	0	0
+historical	18	requires-port4cj/examples/basic	file target/release/bin/main	null	0	0
+historical	19	url-parse4cj	cjpm build	null	0	0
+historical	20	url-parse4cj	cjpm test --no-color --no-progress	null	0	0
+historical	21	url-parse4cj/examples/migration	cjpm run	null	0	0
+historical	22	url-parse4cj/examples/migration	file target/release/bin/main	null	0	0
+historical	23	requires-port4cj	cjpm build -g	null	0	0
+historical	24	requires-port4cj	cjpm test -g --no-color --no-progress	null	0	0
+historical	25	requires-port4cj/examples/basic	cjpm run -g	null	0	0
+historical	26	requires-port4cj/examples/basic	file target/debug/bin/main	null	0	0
+historical	27	url-parse4cj	cjpm build -g	null	0	0
+historical	28	url-parse4cj	cjpm test -g --no-color --no-progress	null	0	0
+historical	29	url-parse4cj/examples/migration	cjpm run -g	null	0	0
+historical	30	url-parse4cj/examples/migration	file target/debug/bin/main	null	0	0
+historical	31	.	cjpm init --name dual_consumer --type executable --path consumer	null	0	0
+historical	32	consumer	cjpm run	null	0	0
+historical	33	consumer	file target/release/bin/main	null	0	0
+historical	34	consumer	cjpm run -g	null	0	0
+historical	35	consumer	file target/debug/bin/main	null	0	0
+historical	36	requires-port4cj	node scripts/check_upstream.cjs	null	0	0
+historical	37	url-parse4cj	node scripts/check_upstream.cjs	null	0	0
+historical	38	requires-port4cj	node scripts/check_upstream.cjs	"0"	0	0
+historical	39	url-parse4cj	node scripts/check_upstream.cjs	"0"	0	0
+historical	40	requires-port4cj	node scripts/check_upstream.cjs	"1"	0	0
+historical	41	url-parse4cj	node scripts/check_upstream.cjs	"1"	0	0
+historical	42	requires-port4cj	node scripts/check_upstream.cjs	"42"	0	0
+historical	43	url-parse4cj	node scripts/check_upstream.cjs	"42"	0	0
+historical	44	requires-port4cj	node scripts/check_upstream.cjs	"24301"	0	0
+historical	45	url-parse4cj	node scripts/check_upstream.cjs	"24301"	0	0
+historical	46	requires-port4cj	node scripts/check_upstream.cjs	"20261021"	0	0
+historical	47	url-parse4cj	node scripts/check_upstream.cjs	"20261021"	0	0
+historical	48	requires-port4cj	node scripts/check_upstream.cjs	"20261114"	0	0
+historical	49	url-parse4cj	node scripts/check_upstream.cjs	"20261114"	0	0
+historical	50	requires-port4cj	node scripts/check_upstream.cjs	"2147483648"	0	0
+historical	51	url-parse4cj	node scripts/check_upstream.cjs	"2147483648"	0	0
+historical	52	requires-port4cj	node scripts/check_upstream.cjs	"4294967295"	0	0
+historical	53	url-parse4cj	node scripts/check_upstream.cjs	"4294967295"	0	0
+historical	54	requires-port4cj	node scripts/check_upstream.cjs	"00042"	0	0
+historical	55	url-parse4cj	node scripts/check_upstream.cjs	"00042"	0	0
+historical	56	requires-port4cj	node scripts/check_upstream.cjs	""	1	1
+historical	57	requires-port4cj	node scripts/check_upstream.cjs	" "	1	1
+historical	58	requires-port4cj	node scripts/check_upstream.cjs	"\t"	1	1
+historical	59	requires-port4cj	node scripts/check_upstream.cjs	"-1"	1	1
+historical	60	requires-port4cj	node scripts/check_upstream.cjs	"4294967296"	1	1
+historical	61	requires-port4cj	node scripts/check_upstream.cjs	"1.5"	1	1
+historical	62	requires-port4cj	node scripts/check_upstream.cjs	"NaN"	1	1
+historical	63	requires-port4cj	node scripts/check_upstream.cjs	"Infinity"	1	1
+historical	64	requires-port4cj	node scripts/check_upstream.cjs	"abc"	1	1
+historical	65	requires-port4cj	node scripts/check_upstream.cjs	"+1"	1	1
+historical	66	requires-port4cj	node scripts/check_upstream.cjs	"0x2a"	1	1
+historical	67	requires-port4cj	node scripts/check_upstream.cjs	"1e2"	1	1
+historical	68	requires-port4cj	node scripts/check_upstream.cjs	"42\n"	1	1
+historical	69	requires-port4cj	node scripts/check_upstream.cjs	"\uff11\uff12"	1	1
+historical	70	url-parse4cj	node scripts/check_upstream.cjs	""	1	1
+historical	71	url-parse4cj	node scripts/check_upstream.cjs	" "	1	1
+historical	72	url-parse4cj	node scripts/check_upstream.cjs	"\t"	1	1
+historical	73	url-parse4cj	node scripts/check_upstream.cjs	"-1"	1	1
+historical	74	url-parse4cj	node scripts/check_upstream.cjs	"4294967296"	1	1
+historical	75	url-parse4cj	node scripts/check_upstream.cjs	"1.5"	1	1
+historical	76	url-parse4cj	node scripts/check_upstream.cjs	"NaN"	1	1
+historical	77	url-parse4cj	node scripts/check_upstream.cjs	"Infinity"	1	1
+historical	78	url-parse4cj	node scripts/check_upstream.cjs	"abc"	1	1
+historical	79	url-parse4cj	node scripts/check_upstream.cjs	"+1"	1	1
+historical	80	url-parse4cj	node scripts/check_upstream.cjs	"0x2a"	1	1
+historical	81	url-parse4cj	node scripts/check_upstream.cjs	"1e2"	1	1
+historical	82	url-parse4cj	node scripts/check_upstream.cjs	"42\n"	1	1
+historical	83	url-parse4cj	node scripts/check_upstream.cjs	"\uff11\uff12"	1	1
+registry	1	.	xcrun ld -version_details	null	0	0
+registry	2	.	uname -m	null	0	0
+registry	3	.	sw_vers -productVersion	null	0	0
+registry	4	.	sw_vers -buildVersion	null	0	0
+registry	5	.	node -v	null	0	0
+registry	6	.	cjc -v	null	0	0
+registry	7	.	cjpm -v	null	0	0
+registry	8	.	file cangjie/bin/cjc	null	0	0
+registry	9	.	file cangjie/tools/bin/cjpm	null	0	0
+registry	10	requires-port4cj	cjpm clean	null	0	0
+registry	11	requires-port4cj/examples/basic	cjpm clean	null	0	0
+registry	12	url-parse4cj	cjpm clean	null	0	0
+registry	13	url-parse4cj/examples/migration	cjpm clean	null	0	0
+registry	14	url-parse4cj/tests/compatibility	cjpm clean	null	0	0
+registry	15	url-parse4cj	cjpm update	null	0	0
+registry	16	requires-port4cj	cjpm build	null	0	0
+registry	17	requires-port4cj	cjpm test --no-color --no-progress	null	0	0
+registry	18	requires-port4cj/examples/basic	cjpm run	null	0	0
+registry	19	requires-port4cj/examples/basic	file target/release/bin/main	null	0	0
+registry	20	url-parse4cj	cjpm build	null	0	0
+registry	21	url-parse4cj	cjpm test --no-color --no-progress	null	0	0
+registry	22	url-parse4cj/examples/migration	cjpm run	null	0	0
+registry	23	url-parse4cj/examples/migration	file target/release/bin/main	null	0	0
+registry	24	requires-port4cj	cjpm build -g	null	0	0
+registry	25	requires-port4cj	cjpm test -g --no-color --no-progress	null	0	0
+registry	26	requires-port4cj/examples/basic	cjpm run -g	null	0	0
+registry	27	requires-port4cj/examples/basic	file target/debug/bin/main	null	0	0
+registry	28	url-parse4cj	cjpm build -g	null	0	0
+registry	29	url-parse4cj	cjpm test -g --no-color --no-progress	null	0	0
+registry	30	url-parse4cj/examples/migration	cjpm run -g	null	0	0
+registry	31	url-parse4cj/examples/migration	file target/debug/bin/main	null	0	0
+registry	32	.	cjpm init --name dual_consumer --type executable --path consumer	null	0	0
+registry	33	consumer	cjpm run	null	0	0
+registry	34	consumer	file target/release/bin/main	null	0	0
+registry	35	consumer	cjpm run -g	null	0	0
+registry	36	consumer	file target/debug/bin/main	null	0	0
+registry	37	requires-port4cj	node scripts/check_upstream.cjs	null	0	0
+registry	38	url-parse4cj	node scripts/check_upstream.cjs	null	0	0
