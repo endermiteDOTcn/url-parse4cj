@@ -5,9 +5,9 @@ description = "Cangjie URL parsing with url-parse and DefinitelyTyped API compat
 version = "0.1.0"
 output-type = "static"
 target-dir = "target"
-repository = "https://github.com/endermiteDOTcn/url-parse4cj"
-homepage = "https://github.com/endermiteDOTcn/url-parse4cj"
-documentation = "https://github.com/endermiteDOTcn/url-parse4cj/blob/main/doc/feature_api.md"
+repository = "https://github.com/Resmite/url-parse4cj"
+homepage = "https://github.com/Resmite/url-parse4cj"
+documentation = "https://github.com/Resmite/url-parse4cj/blob/main/doc/feature_api.md"
 tag = ["url", "url-parse", "uri", "querystring"]
 license = ["MIT"]
 

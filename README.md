@@ -12,7 +12,7 @@
 
 ## 介绍
 
-`url-parse4cj`（中心仓模块与根包名 `url_parse4cj`）是 [unshiftio/url-parse](https://github.com/unshiftio/url-parse) **1.5.10** 的纯仓颉移植，面向 JavaScript / TypeScript 项目迁移。接口设计参考 [DefinitelyTyped/types/url-parse](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/url-parse)，查询参数解析与序列化移植自 [unshiftio/querystringify](https://github.com/unshiftio/querystringify) 2.2.0，端口规则通过仓颉中心仓依赖复用 `requires_port` 1.0.0（[requires-port4cj](https://github.com/endermiteDOTcn/requires-port4cj)）。
+`url-parse4cj`（中心仓模块与根包名 `url_parse4cj`）是 [unshiftio/url-parse](https://github.com/unshiftio/url-parse) **1.5.10** 的纯仓颉移植，面向 JavaScript / TypeScript 项目迁移。接口设计参考 [DefinitelyTyped/types/url-parse](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/url-parse)，查询参数解析与序列化移植自 [unshiftio/querystringify](https://github.com/unshiftio/querystringify) 2.2.0，端口规则通过仓颉中心仓依赖复用 `requires_port` 1.0.0（[requires-port4cj](https://github.com/Resmite/requires-port4cj)）。
 
 本库对应 [Cangjie-TPC/TPC-Resource](https://gitcode.com/Cangjie-TPC/TPC-Resource/blob/main/TPC-LIST.md) 适配清单中的 `url-parse`。
 
@@ -171,7 +171,7 @@ token=123
 ## 参与贡献
 
 - **维护者 / Committer**：
-  - `endermite`（GitHub: `endermiteDOTcn`，AtomGit/GitCode: `King_king178`，联系邮箱：`endermite@endermite.cn`）
+  - `endermite`（GitHub: `Resmite`，AtomGit/GitCode: `King_king178`，联系邮箱：`endermite@endermite.cn`）
   - `cyh666`（AtomGit/GitCode: `xuejie20041108`）
   - `gcw_kMd990Oo`（AtomGit/GitCode: `gcw_kMd990Oo`）
 
