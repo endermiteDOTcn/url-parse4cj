@@ -27,7 +27,7 @@
 
 ### 复现
 
-准备 Apple Command Line Tools、Python 3.10+（实测 3.15.3）、Node.js（实测 26.15.0）、Homebrew OpenSSL 4。将 [requires-port4cj](https://github.com/endermiteDOTcn/requires-port4cj) 与本仓库完整克隆到同一父目录，保留上述提交。从本仓库根目录执行以下命令。脚本根据[仓颉官网](https://cangjie-lang.cn/download/1.2.1)公布的[下载地址和 SHA-256](../scripts/macos/sdk.json)获取并校验 SDK，也可用第三个参数传入相应的本地 tar.gz。全量运行会保留各组独立的 SDK 和产物，建议预留约 15 GB 磁盘空间。
+准备 Apple Command Line Tools、Python 3.10+（实测 3.15.3）、Node.js（实测 26.15.0）、Homebrew OpenSSL 4。将 [requires-port4cj](https://github.com/Resmite/requires-port4cj) 与本仓库完整克隆到同一父目录，保留上述提交。从本仓库根目录执行以下命令。脚本根据[仓颉官网](https://cangjie-lang.cn/download/1.2.1)公布的[下载地址和 SHA-256](../scripts/macos/sdk.json)获取并校验 SDK，也可用第三个参数传入相应的本地 tar.gz。全量运行会保留各组独立的 SDK 和产物，建议预留约 15 GB 磁盘空间。
 
 ```bash
 set -e
